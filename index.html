@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionSync Health — AI Healthcare Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       ANIMATED BACKGROUND LAYER
+       ═══════════════════════════════════════════ -->
+  <div class="bg-layer">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- ═══════════════════════════════════════════
+         SIDEBAR
+         ═══════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="17" r="15" stroke="url(#lg1)" stroke-width="1.5"/>
+            <ellipse cx="17" cy="17" rx="9" ry="5" fill="none" stroke="url(#lg1)" stroke-width="1"/>
+            <path d="M9 17 Q17 8 25 17 Q17 26 9 17Z" fill="url(#lg2)" opacity="0.7"/>
+            <circle cx="17" cy="17" r="3.5" fill="#00c8e8"/>
+            <circle cx="17" cy="17" r="1.5" fill="white"/>
+            <defs>
+              <linearGradient id="lg1" x1="2" y1="2" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00c8e8"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="9" y1="17" x2="25" y2="17" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00c8e8" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">VisionSync</span>
+          <span class="logo-sub">Health AI Platform</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label-group">Platform</div>
+        <a class="nav-item active" onclick="navigateTo('dashboard',this)">
+          <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="nav-text">Command Center</span>
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" onclick="navigateTo('assistant',this)">
+          <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg></span>
+          <span class="nav-text">AI Assistant</span>
+          <span class="nav-live-dot"></span>
+        </a>
+        <a class="nav-item" onclick="navigateTo('appointments',this)">
+          <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+          <span class="nav-text">Appointments</span>
+          <span class="nav-badge">12</span>
+        </a>
+
+        <div class="nav-label-group">Patient Care</div>
+        <a class="nav-item" onclick="navigateTo('followups',this)">
+          <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          <span class="nav-text">Follow-Up Manager</span>
+          <span class="nav-badge urgent">5</span>
+        </a>
+        <a class="nav-item" onclick="navigateTo('email',this)">
+          <span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <span class="nav-text">Email Center</span>
+          <span class="nav-badge">8</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-user">
+          <div class="sf-avatar">AO</div>
+          <div class="sf-info">
+            <div class="sf-name">Dr. Amara Osei</div>
+            <div class="sf-role">Lead Surgeon · Admin</div>
+          </div>
+          <div class="sf-online"></div>
+        </div>
+        <div class="sf-ai-status">
+          <div class="sf-ai-dot"></div>
+          <span>Neural Engine Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+         ═══════════════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb">
+            <span class="bc-root">VisionSync</span>
+            <span class="bc-sep">›</span>
+            <span class="bc-page" id="breadcrumb-page">Command Center</span>
+          </div>
+        </div>
+        <div class="tb-center">
+          <div class="search-wrap">
+            <svg class="search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" placeholder="Search patients, appointments, records…" />
+            <kbd class="search-kbd">⌘K</kbd>
+          </div>
+        </div>
+        <div class="tb-right">
+          <div class="ai-pill">
+            <div class="ai-pill-dot"></div>
+            <span>AI Active</span>
+          </div>
+          <button class="tb-btn" id="notif-trigger" onclick="toggleNotifPanel()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="tb-btn-badge">3</span>
+          </button>
+          <div class="tb-avatar">AO</div>
+        </div>
+      </header>
+
+      <!-- NOTIFICATION PANEL -->
+      <div class="notif-panel" id="notif-panel">
+        <div class="np-header">
+          <span>Alerts &amp; Notifications</span>
+          <button onclick="toggleNotifPanel()">✕</button>
+        </div>
+        <div class="np-list">
+          <div class="np-item critical" onclick="toggleNotifPanel();navigateTo('followups',null)">
+            <div class="np-dot"></div>
+            <div class="np-body">
+              <div class="np-title">Critical Follow-Up Overdue</div>
+              <div class="np-desc">Sarah Martinez — Corneal Transplant review overdue by 2 days</div>
+              <div class="np-time">10 minutes ago</div>
+            </div>
+          </div>
+          <div class="np-item warning">
+            <div class="np-dot"></div>
+            <div class="np-body">
+              <div class="np-title">AI Reminder Sent</div>
+              <div class="np-desc">James Okafor reminder dispatched for tomorrow's 7-day check-up</div>
+              <div class="np-time">32 minutes ago</div>
+            </div>
+          </div>
+          <div class="np-item info">
+            <div class="np-dot"></div>
+            <div class="np-body">
+              <div class="np-title">Surgery Records Processed</div>
+              <div class="np-desc">Excel upload complete — 6 follow-up plans auto-generated by AI</div>
+              <div class="np-time">1 hour ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           PAGES
+           ═══════════════════════════════ -->
+      <div class="pages-wrap">
+
+        <!-- ════════════════════════════
+             PAGE: DASHBOARD
+             ════════════════════════════ -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Command Center</h1>
+              <p class="page-sub">AI-powered oversight of your entire patient care ecosystem</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-ghost" onclick="navigateTo('assistant',null)">Ask AI ›</button>
+              <button class="btn-primary" onclick="openBookingModal()">+ Book Appointment</button>
+            </div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card" id="mc-patients">
+              <div class="mc-icon patients">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="mc-body">
+                <div class="mc-val" id="cnt-patients">0</div>
+                <div class="mc-lbl">Total Patients</div>
+                <div class="mc-trend up">↑ 12% this month</div>
+              </div>
+              <canvas class="mc-spark" id="sp-patients" width="80" height="40"></canvas>
+            </div>
+            <div class="metric-card" id="mc-followups">
+              <div class="mc-icon followups">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="mc-body">
+                <div class="mc-val" id="cnt-followups">0</div>
+                <div class="mc-lbl">Upcoming Follow-Ups</div>
+                <div class="mc-trend warn">⚠ 5 overdue</div>
+              </div>
+              <canvas class="mc-spark" id="sp-followups" width="80" height="40"></canvas>
+            </div>
+            <div class="metric-card" id="mc-appts">
+              <div class="mc-icon appts">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="mc-body">
+                <div class="mc-val" id="cnt-appts">0</div>
+                <div class="mc-lbl">Pending Appointments</div>
+                <div class="mc-trend up">↑ 3 new today</div>
+              </div>
+              <canvas class="mc-spark" id="sp-appts" width="80" height="40"></canvas>
+            </div>
+            <div class="metric-card" id="mc-recovery">
+              <div class="mc-icon recovery">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="mc-body">
+                <div class="mc-val" id="cnt-recovery">0</div>
+                <div class="mc-lbl">Recovery Active</div>
+                <div class="mc-trend up">94% success rate</div>
+              </div>
+              <canvas class="mc-spark" id="sp-recovery" width="80" height="40"></canvas>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="chart-card wide-card">
+              <div class="chart-hd">
+                <div>
+                  <div class="chart-title">Appointment Activity</div>
+                  <div class="chart-sub">Last 7 days — all procedure types</div>
+                </div>
+                <div class="chart-legend">
+                  <span class="leg-dot" style="background:var(--cyan)"></span><span>Scheduled</span>
+                  <span class="leg-dot" style="background:var(--purple)"></span><span>Completed</span>
+                </div>
+              </div>
+              <canvas id="chart-appts"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-hd">
+                <div>
+                  <div class="chart-title">Surgery Types</div>
+                  <div class="chart-sub">Q2 2026 distribution</div>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="chart-surgery" width="170" height="170"></canvas>
+                <div class="donut-center">
+                  <div class="donut-num">147</div>
+                  <div class="donut-lbl">Cases</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="dl-item"><span style="background:#00c8e8"></span>LASIK 38%</div>
+                <div class="dl-item"><span style="background:#7c3aed"></span>Cataract 27%</div>
+                <div class="dl-item"><span style="background:#00d68f"></span>Corneal 18%</div>
+                <div class="dl-item"><span style="background:#f59e0b"></span>Glaucoma 17%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row -->
+          <div class="bottom-row">
+            <div class="patients-card">
+              <div class="card-hd">
+                <span class="card-title">Recent Patients</span>
+                <button class="btn-link" onclick="navigateTo('followups',null)">View All →</button>
+              </div>
+              <div id="patient-table"></div>
+            </div>
+            <div class="insights-card">
+              <div class="card-hd">
+                <span class="card-title"><span class="live-dot"></span> AI Insights</span>
+                <span class="live-badge">LIVE</span>
+              </div>
+              <div id="insights-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════
+             PAGE: AI ASSISTANT
+             ════════════════════════════ -->
+        <section class="page" id="page-assistant">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">AI Health Assistant</h1>
+              <p class="page-sub">VisionSync Neural Engine v3.2 — Conversational patient management</p>
+            </div>
+            <div class="ai-ready-pill">
+              <div class="ready-ring"></div>
+              <span>Ready</span>
+            </div>
+          </div>
+          <div class="assistant-layout">
+            <!-- Chat Panel -->
+            <div class="chat-panel">
+              <div class="chat-msgs" id="chat-msgs"></div>
+              <div class="chat-foot">
+                <div class="quick-prompts" id="quick-prompts">
+                  <button onclick="sendQuick('Schedule a follow-up for Sarah Martinez — corneal transplant, urgent')">🔴 Urgent Follow-Up</button>
+                  <button onclick="sendQuick('Show me all patients due for follow-up this week')">📋 This Week's Follow-Ups</button>
+                  <button onclick="sendQuick('Book LASIK consultation for new patient David Cheng, tomorrow 10am')">📅 Book Appointment</button>
+                  <button onclick="sendQuick('Draft a post-surgery care email for James Okafor — 7-day cataract follow-up')">📧 Draft Care Email</button>
+                  <button onclick="sendQuick('Generate patient summary for Emma Thompson vitrectomy recovery')">📊 Patient Summary</button>
+                </div>
+                <div class="chat-input-row">
+                  <div class="chat-input-wrap">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Ask anything about your patients, appointments, or care protocols…" onkeydown="if(event.key==='Enter')sendMessage()" />
+                    <button class="voice-btn" title="Voice input">🎤</button>
+                  </div>
+                  <button class="send-btn" onclick="sendMessage()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Assistant Sidebar -->
+            <div class="asst-sidebar">
+              <div class="ai-id-card">
+                <div class="ai-orb-wrap">
+                  <div class="ai-orb-ring"></div>
+                  <div class="ai-orb">VS</div>
+                </div>
+                <div class="ai-name">VisionSync AI</div>
+                <div class="ai-ver">Neural Engine v3.2 · HIPAA Ready</div>
+                <div class="ai-caps">
+                  <div class="cap">✓ Appointment Scheduling</div>
+                  <div class="cap">✓ Surgery Follow-Up Analysis</div>
+                  <div class="cap">✓ Patient Summarization</div>
+                  <div class="cap">✓ Email Drafting</div>
+                  <div class="cap">✓ Risk Stratification</div>
+                  <div class="cap">✓ Predictive Care Alerts</div>
+                </div>
+              </div>
+              <div class="next-actions-card">
+                <div class="card-title" style="margin-bottom:12px">Suggested Next Actions</div>
+                <div id="action-items">
+                  <div class="action-item action-critical">
+                    <div class="action-pri">CRITICAL</div>
+                    <div class="action-txt">Corneal transplant review for Sarah Martinez — 2 days overdue</div>
+                    <button class="action-go" onclick="sendQuick('Schedule urgent corneal transplant follow-up for Sarah Martinez immediately')">Act →</button>
+                  </div>
+                  <div class="action-item action-warn">
+                    <div class="action-pri">HIGH</div>
+                    <div class="action-txt">Send 7-day post-op reminders to 4 LASIK patients today</div>
+                    <button class="action-go" onclick="sendQuick('Send post-op reminders to all LASIK patients at 7-day mark')">Act →</button>
+                  </div>
+                  <div class="action-item action-info">
+                    <div class="action-pri">ROUTINE</div>
+                    <div class="action-txt">Monthly care report ready for Dr. Ferreira's patients</div>
+                    <button class="action-go" onclick="sendQuick('Generate monthly care report for all Dr. Lucas Ferreira patients')">Act →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════
+             PAGE: APPOINTMENTS
+             ════════════════════════════ -->
+        <section class="page" id="page-appointments">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Appointment Management</h1>
+              <p class="page-sub">AI-assisted scheduling with automated Gmail confirmations &amp; reminders</p>
+            </div>
+            <button class="btn-primary" onclick="openBookingModal()">+ New Appointment</button>
+          </div>
+          <div class="appts-layout">
+            <div class="cal-col">
+              <div class="mini-cal" id="mini-cal"></div>
+              <div class="time-slots-panel">
+                <div class="tsp-header">Available Slots — <span id="slot-date-lbl">May 22, 2026</span></div>
+                <div id="slots-grid"></div>
+              </div>
+            </div>
+            <div class="appts-col">
+              <div class="appt-filters">
+                <button class="f-btn active" onclick="filterAppts('all',this)">All</button>
+                <button class="f-btn" onclick="filterAppts('today',this)">Today</button>
+                <button class="f-btn" onclick="filterAppts('upcoming',this)">Upcoming</button>
+                <button class="f-btn" onclick="filterAppts('completed',this)">Completed</button>
+              </div>
+              <div id="appts-list"></div>
+            </div>
+          </div>
+
+          <!-- Booking Modal -->
+          <div class="modal-bg" id="booking-modal">
+            <div class="modal-box">
+              <div class="modal-hd">
+                <div class="modal-title"><span class="live-dot"></span> AI-Assisted Booking</div>
+                <button class="modal-cls" onclick="closeBookingModal()">✕</button>
+              </div>
+              <div class="modal-bd">
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Patient Name</label>
+                    <input type="text" id="ap-patient" placeholder="Search patient…" oninput="aiPatientHint(this.value)" />
+                    <div class="ai-hint" id="ap-hint"></div>
+                  </div>
+                  <div class="fg">
+                    <label>Procedure Type</label>
+                    <select id="ap-type">
+                      <option>LASIK Consultation</option>
+                      <option>Post-Op Follow-Up</option>
+                      <option>Cataract Evaluation</option>
+                      <option>Corneal Assessment</option>
+                      <option>Glaucoma Screening</option>
+                      <option>Retinal Exam</option>
+                      <option>Vitrectomy Check</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Date</label>
+                    <input type="date" id="ap-date" value="2026-05-25" />
+                  </div>
+                  <div class="fg">
+                    <label>Time</label>
+                    <select id="ap-time">
+                      <option>09:00 AM</option>
+                      <option>10:00 AM</option>
+                      <option>11:00 AM</option>
+                      <option>02:00 PM</option>
+                      <option>03:00 PM</option>
+                      <option>04:30 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fg fg-full">
+                  <label>Surgeon / Doctor</label>
+                  <select id="ap-doctor">
+                    <option>Dr. Amara Osei — Lead Surgeon</option>
+                    <option>Dr. Priya Nair — Ophthalmologist</option>
+                    <option>Dr. Lucas Ferreira — Retinal Specialist</option>
+                  </select>
+                </div>
+                <div class="fg fg-full">
+                  <label>Notes for AI Scheduler</label>
+                  <textarea id="ap-notes" rows="3" placeholder="Any special requirements — the AI will factor these into smart scheduling…"></textarea>
+                </div>
+                <div class="ai-preview-box" id="ai-preview-box" style="display:none">
+                  <div class="apb-label">AI Generated Confirmation Preview</div>
+                  <div class="apb-body" id="apb-body"></div>
+                </div>
+              </div>
+              <div class="modal-ft">
+                <button class="btn-ghost" onclick="previewBooking()">◈ AI Preview</button>
+                <button class="btn-primary" onclick="confirmBooking()">Confirm &amp; Send Email →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════
+             PAGE: FOLLOW-UP MANAGER
+             ════════════════════════════ -->
+        <section class="page" id="page-followups">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Follow-Up Manager</h1>
+              <p class="page-sub">AI reads surgery records from Excel and auto-generates personalised follow-up protocols</p>
+            </div>
+            <button class="btn-primary" onclick="triggerUpload()">↑ Upload Excel Records</button>
+            <input type="file" id="xls-input" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleUpload(this)" />
+          </div>
+
+          <!-- Upload Zone -->
+          <div class="upload-zone" id="upload-zone" onclick="triggerUpload()">
+            <div class="uz-icon">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="uz-title">Drop your Excel surgery records here</div>
+            <div class="uz-sub">AI extracts surgery date, type, surgeon, and auto-builds follow-up timelines. Supports .xlsx / .xls / .csv</div>
+            <button class="btn-primary" style="margin-top:4px" onclick="loadSampleData(event)">Load Sample Data Demo</button>
+          </div>
+
+          <!-- Processing Overlay -->
+          <div class="proc-overlay" id="proc-overlay">
+            <div class="proc-box">
+              <div class="proc-spinner"></div>
+              <div class="proc-title">AI Processing Records…</div>
+              <div class="proc-steps" id="proc-steps">
+                <div class="ps active">📄 Reading Excel surgery records…</div>
+                <div class="ps">🔍 Extracting patient &amp; surgery data…</div>
+                <div class="ps">📅 Calculating follow-up timelines…</div>
+                <div class="ps">🧠 Generating AI care recommendations…</div>
+                <div class="ps">✉ Preparing outreach messages…</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-Up Content -->
+          <div id="fu-content" style="display:none">
+            <div class="fu-summary">
+              <div class="fus-item"><span class="fus-val" id="fus-total">6</span><span class="fus-lbl">Patients Loaded</span></div>
+              <div class="fus-item fus-critical"><span class="fus-val">1</span><span class="fus-lbl">Critical Reviews</span></div>
+              <div class="fus-item fus-warn"><span class="fus-val">3</span><span class="fus-lbl">Due This Week</span></div>
+              <div class="fus-item fus-good"><span class="fus-val">2</span><span class="fus-lbl">On Schedule</span></div>
+            </div>
+            <div class="fu-grid" id="fu-grid"></div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════
+             PAGE: EMAIL CENTER
+             ════════════════════════════ -->
+        <section class="page" id="page-email">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Email Center</h1>
+              <p class="page-sub">AI-generated patient communications — Gmail integration simulation</p>
+            </div>
+            <button class="btn-primary" onclick="openComposeModal()">+ Compose with AI</button>
+          </div>
+          <div class="email-layout">
+            <div class="email-left">
+              <div class="email-folders">
+                <div class="ef active" onclick="setFolder('inbox',this)"><span>📥</span>Inbox<span class="ef-count">8</span></div>
+                <div class="ef" onclick="setFolder('sent',this)"><span>📤</span>Sent<span class="ef-count">24</span></div>
+                <div class="ef" onclick="setFolder('ai-drafts',this)"><span class="live-dot" style="width:7px;height:7px"></span>AI Drafts<span class="ef-count">5</span></div>
+                <div class="ef" onclick="setFolder('reminders',this)"><span>🔔</span>Reminders<span class="ef-count">12</span></div>
+              </div>
+              <div class="email-list" id="email-list"></div>
+            </div>
+            <div class="email-viewer" id="email-viewer">
+              <div class="ev-empty">
+                <div class="ev-empty-icon">◎</div>
+                <div>Select an email to view</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compose Modal -->
+          <div class="modal-bg" id="compose-modal">
+            <div class="modal-box modal-wide">
+              <div class="modal-hd">
+                <div class="modal-title"><span class="live-dot"></span> AI Email Composer</div>
+                <button class="modal-cls" onclick="closeComposeModal()">✕</button>
+              </div>
+              <div class="modal-bd">
+                <div class="compose-types">
+                  <button class="ct active" onclick="setComposeType('followup',this)">Follow-Up Reminder</button>
+                  <button class="ct" onclick="setComposeType('confirmation',this)">Appointment Confirmation</button>
+                  <button class="ct" onclick="setComposeType('careplan',this)">Care Plan</button>
+                  <button class="ct" onclick="setComposeType('discharge',this)">Discharge Summary</button>
+                </div>
+                <div class="fg">
+                  <label>To (Patient / Email)</label>
+                  <input type="text" id="cm-to" placeholder="patient@email.com or select patient…" />
+                </div>
+                <div class="fg">
+                  <label>Subject</label>
+                  <input type="text" id="cm-subject" placeholder="AI will generate subject…" />
+                </div>
+                <div class="fg">
+                  <label>
+                    AI-Generated Email Body
+                    <button class="btn-regen" onclick="generateEmail()">◈ Regenerate</button>
+                  </label>
+                  <textarea id="cm-body" rows="13" placeholder="Click Regenerate to have the AI draft this email…"></textarea>
+                </div>
+                <div class="compose-tags">
+                  <span class="ctag">📅 Auto-Date</span>
+                  <span class="ctag">🩺 Doctor Linked</span>
+                  <span class="ctag">📋 Protocol Applied</span>
+                  <span class="ctag">🔒 HIPAA Compliant</span>
+                </div>
+              </div>
+              <div class="modal-ft">
+                <button class="btn-ghost" onclick="closeComposeModal()">Cancel</button>
+                <button class="btn-primary" onclick="sendComposedEmail()">Send via Gmail →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /pages-wrap -->
+    </main>
+  </div><!-- /app-shell -->
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-ico">✓</div>
+    <div class="toast-msg" id="toast-msg">Done</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
