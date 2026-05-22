@@ -316,7 +316,37 @@ document.addEventListener('DOMContentLoaded', () => {
   renderTimeSlots();
   renderAppointments('all');
   initEmailCenter();
+  initDragDrop();
 });
+
+function initDragDrop() {
+  const zone = document.getElementById('upload-zone');
+  if (!zone) return;
+  zone.addEventListener('dragover', e => {
+    e.preventDefault();
+    zone.style.borderColor = 'rgba(0,200,232,0.7)';
+    zone.style.background  = 'rgba(0,200,232,0.05)';
+  });
+  zone.addEventListener('dragleave', () => {
+    zone.style.borderColor = '';
+    zone.style.background  = '';
+  });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.style.borderColor = '';
+    zone.style.background  = '';
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) return;
+    const ext = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    if (!['.xlsx','.xls','.csv'].includes(ext)) {
+      showUploadError('Invalid file type. Please drop a .xlsx, .xls, or .csv file.');
+      shakeUploadZone();
+      return;
+    }
+    clearUploadError();
+    beginProcessing(file.name);
+  });
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    NAVIGATION
@@ -835,17 +865,98 @@ function triggerUpload() {
 
 function handleUpload(input) {
   if (!input.files.length) return;
-  beginProcessing();
+  const file = input.files[0];
+  const allowed = ['.xlsx', '.xls', '.csv'];
+  const ext = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+  if (!allowed.includes(ext)) {
+    showUploadError('Invalid file type. Please upload a .xlsx, .xls, or .csv file.');
+    input.value = '';
+    return;
+  }
+  clearUploadError();
+  beginProcessing(file.name);
 }
 
 function loadSampleData(e) {
   e.stopPropagation();
-  beginProcessing();
+  showUploadError('Please upload a real Excel file (.xlsx / .xls / .csv) to continue — use the button above or drag &amp; drop your file here.');
+  shakeUploadZone();
 }
 
-function beginProcessing() {
+function showUploadError(msg) {
+  let err = document.getElementById('upload-error');
+  if (!err) {
+    err = document.createElement('div');
+    err.id = 'upload-error';
+    err.style.cssText = `
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(244,63,94,0.08);
+      border: 1px solid rgba(244,63,94,0.30);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      color: #fb7185;
+      animation: errShake .35s ease;
+    `;
+    document.getElementById('upload-zone').appendChild(err);
+  }
+  err.innerHTML = `
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>${msg}</span>`;
+  err.style.display = 'flex';
+  if (!document.getElementById('err-shake-style')) {
+    const style = document.createElement('style');
+    style.id = 'err-shake-style';
+    style.textContent = `
+      @keyframes errShake {
+        0%,100%{transform:translateX(0)}
+        20%{transform:translateX(-6px)}
+        40%{transform:translateX(6px)}
+        60%{transform:translateX(-4px)}
+        80%{transform:translateX(4px)}
+      }
+      .uz-shake { animation: errShake .4s ease !important; }
+    `;
+    document.head.appendChild(style);
+  }
+}
+
+function clearUploadError() {
+  const err = document.getElementById('upload-error');
+  if (err) err.style.display = 'none';
+}
+
+function shakeUploadZone() {
+  const zone = document.getElementById('upload-zone');
+  zone.classList.remove('uz-shake');
+  void zone.offsetWidth; // reflow to restart animation
+  zone.classList.add('uz-shake');
+  setTimeout(() => zone.classList.remove('uz-shake'), 450);
+}
+
+function beginProcessing(filename) {
   document.getElementById('upload-zone').style.display = 'none';
   const overlay = document.getElementById('proc-overlay');
+  const title = overlay.querySelector('.proc-title');
+  if (title && filename) {
+    title.innerHTML = `AI Processing <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:12px">${filename}</span>\u2026`;
+  }
+  overlay.querySelectorAll('.ps').forEach((s, i) => {
+    s.className = 'ps';
+    const labels = [
+      '\uD83D\uDCC4 Reading Excel surgery records\u2026',
+      '\uD83D\uDD0D Extracting patient & surgery data\u2026',
+      '\uD83D\uDCC5 Calculating follow-up timelines\u2026',
+      '\uD83E\uDDE0 Generating AI care recommendations\u2026',
+      '\u2709 Preparing outreach messages\u2026'
+    ];
+    s.innerHTML = labels[i];
+  });
   overlay.classList.add('show');
   runProcessingSteps(overlay);
 }

@@ -489,7 +489,7 @@
           </div>
 
           <!-- Upload Zone -->
-          <div class="upload-zone" id="upload-zone" onclick="triggerUpload()">
+          <div class="upload-zone" id="upload-zone">
             <div class="uz-icon">
               <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -499,7 +499,10 @@
             </div>
             <div class="uz-title">Drop your Excel surgery records here</div>
             <div class="uz-sub">AI extracts surgery date, type, surgeon, and auto-builds follow-up timelines. Supports .xlsx / .xls / .csv</div>
-            <button class="btn-primary" style="margin-top:4px" onclick="loadSampleData(event)">Load Sample Data Demo</button>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:4px">
+              <button class="btn-primary" onclick="triggerUpload()">↑ Choose File to Upload</button>
+              <button class="btn-ghost" onclick="loadSampleData(event)">Try Without File</button>
+            </div>
           </div>
 
           <!-- Processing Overlay -->
